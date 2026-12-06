@@ -24,6 +24,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           item_id: string
@@ -53,6 +54,7 @@ export type Database = {
           item_type: string | null
           stripe_session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -83,6 +85,7 @@ export type Database = {
           stripe_session_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           granted_at?: string
           id?: string
@@ -123,6 +126,7 @@ export type Database = {
           stripe_session_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid: number
           created_at?: string
@@ -161,6 +165,7 @@ export type Database = {
           event_type: string
           received_at: string
         }
+        ComputedFields: never
         Insert: {
           event_id: string
           event_type: string
