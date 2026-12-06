@@ -139,7 +139,7 @@ export const BallShop = ({
     // Use Stripe for web version
     setIsPurchasing(ball.id);
     try {
-      const { url, error, code } = await initiateStripePurchase(ball.id, ball.name, ownedBalls);
+      const { error, code } = await initiateStripePurchase(ball.id, ball.name, ownedBalls);
       
       if (code === 'DUPLICATE_PURCHASE') {
         toast({
@@ -159,10 +159,6 @@ export const BallShop = ({
         return;
       }
       
-      if (url) {
-        // Redirect to Stripe checkout
-        window.location.href = url;
-      }
     } catch (err) {
       toast({
         title: "Purchase Error",

@@ -151,7 +151,7 @@ export const BackdropShop = ({
     // Use Stripe for web version
     setIsPurchasing(backdrop.id);
     try {
-      const { url, error, code } = await initiateStripePurchase(backdrop.id, backdrop.name, ownedBackdrops);
+      const { error, code } = await initiateStripePurchase(backdrop.id, backdrop.name, ownedBackdrops);
       
       if (code === 'DUPLICATE_PURCHASE') {
         toast({
@@ -171,10 +171,6 @@ export const BackdropShop = ({
         return;
       }
       
-      if (url) {
-        // Redirect to Stripe checkout
-        window.location.href = url;
-      }
     } catch (err) {
       toast({
         title: "Purchase Error",

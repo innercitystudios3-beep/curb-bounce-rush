@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { needsCheckoutTab, reserveCheckoutTab } from "./checkoutWindow";
 
 export interface PurchaseResult {
   success: boolean;
@@ -16,6 +17,12 @@ export const initiateStripePurchase = async (
   itemName: string,
   ownedItems?: string[]
 ): Promise<{ url: string | null; error?: string; code?: string }> => {
+  const separateTab = needsCheckoutTab(window);
+  const checkoutTab = separateTab ? reserveCheckoutTab() : null;
+  if (separateTab && !checkoutTab) {
+    return { url: null, error: 'Please allow pop-ups for this game, then try your purchase again.', code: 'POPUP_BLOCKED' };
+  }
+  let navigated = false;
   try {
     const { data: auth } = await supabase.auth.getSession();
     if (!auth.session) {
@@ -41,6 +48,17 @@ export const initiateStripePurchase = async (
     }
 
     if (data?.url) {
+      const checkoutUrl = new URL(data.url);
+      if (checkoutUrl.protocol !== 'https:' || checkoutUrl.hostname !== 'checkout.stripe.com') {
+        return { url: null, error: 'Invalid checkout address. Please try again.' };
+      }
+      if (checkoutTab) {
+        if (checkoutTab.closed) return { url: null, error: 'The checkout tab was closed. Please try again.' };
+        checkoutTab.location.replace(checkoutUrl.href);
+      } else {
+        window.location.assign(checkoutUrl.href);
+      }
+      navigated = true;
       return { url: data.url };
     }
 
@@ -48,6 +66,8 @@ export const initiateStripePurchase = async (
   } catch (err) {
     console.error('Error initiating purchase:', err);
     return { url: null, error: err instanceof Error ? err.message : 'Unknown error' };
+  } finally {
+    if (!navigated) checkoutTab?.close();
   }
 };
 
