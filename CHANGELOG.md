@@ -2,6 +2,14 @@
 
 All notable changes to the Curbball game are documented here. Each update builds on the previous version — existing features are preserved unless explicitly requested otherwise.
 
+## [1.1.1] — 2026-12-06
+### Fixed
+- Enabled known-leaked password checks for new and changed account passwords.
+### Files modified
+- CHANGELOG.md (documentation only; no gameplay changes).
+### Database/config changes
+- Lovable Cloud account setting: leaked password protection enabled and verified by the basic security scan.
+
 ## [1.1.0] — 2026-11-17
 ### Added
 - Optional player accounts (email or Google). Guests still play; buying requires sign-in.
